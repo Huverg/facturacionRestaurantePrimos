@@ -8,7 +8,7 @@ include("../conexion.php");
 $facturas = $conexion->query("SELECT idfactura FROM factura");
 $productos = $conexion->query("SELECT id_producto, nombre_producto, precio FROM productos");
 ?>
-
+ <?php   include("../includes/header.php");?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -64,3 +64,4 @@ document.getElementById('producto').addEventListener('change', function() {
 
 </body>
 </html>
+<?php include("../includes/footer.php"); ?>

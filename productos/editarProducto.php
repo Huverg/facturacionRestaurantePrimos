@@ -16,6 +16,8 @@ if ($result && $result->num_rows > 0) {
     exit; // Detener ejecución si no existe
 }
 ?>
+<?php   include("../includes/header.php");?>
+
 
 <!DOCTYPE html>
 <html lang="es">
@@ -45,3 +47,4 @@ if ($result && $result->num_rows > 0) {
     <a href="listarProductos.php">Volver a la lista</a>
 </body>
 </html>
+<?php include("../includes/footer.php"); ?>

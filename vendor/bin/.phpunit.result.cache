@@ -1,0 +1,1 @@
+{"version":2,"defects":[],"times":{"FacturaTest::testCalculoTotal":0.008,"FacturaTest::testCalculoConPropina":0,"ClienteNoVacio::testClienteNoVacio":0.008,"FacturaTest::testCalculoTotalConIVA":0.007,"FacturaTest::testClienteNoVacio":0.002,"FacturaTest::testFormatoFactura":0.001}}

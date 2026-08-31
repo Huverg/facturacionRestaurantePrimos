@@ -11,6 +11,7 @@ if ($result && $result->num_rows > 0) {
     exit;
 }
 ?>
+<?php   include("../includes/header.php");?>
 
 <!DOCTYPE html>
 <html lang="es">
@@ -32,3 +33,4 @@ if ($result && $result->num_rows > 0) {
     <a href="listarMeseros.php">Volver a la lista</a>
 </body>
 </html>
+<?php include("../includes/footer.php"); ?>

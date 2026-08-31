@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Crear Producto</title>
+    <?php   include("../includes/header.php");?>
 </head>
 <body>
     <h2>Agregar Producto</h2>
@@ -24,3 +25,4 @@
     <a href="listarProductos.php">Volver a la lista</a>
 </body>
 </html>
+<?php include("../includes/footer.php"); ?>

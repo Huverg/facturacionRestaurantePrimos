@@ -1,25 +1,33 @@
 <?php
-include("../conexion.php");
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+include("../conexion.php"); // Conexión a la BD
 
-// Recibir el idfactura
-$idfactura = $_GET['idfactura'];
+// 1. Recibir el idfactura
+$idfactura = $_GET['idfactura'] ?? null;
+if (!$idfactura) {
+    die("❌ ID de factura no proporcionado");
+}
 
-// Consultar datos de la factura
+// 2. Consultar cabecera de la factura
 $sqlFactura = "SELECT f.idfactura, f.fecha, c.nombre AS cliente, m.nombre AS mesero
                FROM factura f
                INNER JOIN cliente c ON f.idcliente = c.idcliente
                INNER JOIN mesero m ON f.idmesero = m.idmesero
                WHERE f.idfactura = $idfactura";
 $factura = $conexion->query($sqlFactura)->fetch_assoc();
+if (!$factura) {
+    die("❌ Factura no encontrada");
+}
 
-// Consultar detalles
+// 3. Consultar detalles de la factura
 $sqlDetalles = "SELECT d.cantidad, d.precio, p.nombre_producto
                 FROM detallepedido d
                 INNER JOIN productos p ON d.idproducto = p.id_producto
                 WHERE d.idfactura = $idfactura";
 $detalles = $conexion->query($sqlDetalles);
 
-$total = 0;
+$total = 0; // acumulador de subtotal
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -39,12 +47,13 @@ hr { border: 1px dashed #000; margin: 8px 0; }
 function recalcular() {
     let subtotal = parseFloat(document.getElementById("subtotal").dataset.valor);
     let iva = subtotal * 0.19;
-    let consumo = subtotal * 0.08;
+    let ipoconsumo = subtotal * 0.08;
     let propina = document.getElementById("propinaCheck").checked ? subtotal * 0.10 : 0;
-    let total = subtotal + iva + consumo + propina;
+    let total = subtotal + iva + ipoconsumo + propina;
 
+    // Actualizar valores en pantalla con formato colombiano
     document.getElementById("iva").innerText = new Intl.NumberFormat("es-CO").format(iva);
-    document.getElementById("consumo").innerText = new Intl.NumberFormat("es-CO").format(consumo);
+    document.getElementById("ipoconsumo").innerText = new Intl.NumberFormat("es-CO").format(ipoconsumo);
     document.getElementById("propina").innerText = new Intl.NumberFormat("es-CO").format(propina);
     document.getElementById("totalFinal").innerText = new Intl.NumberFormat("es-CO").format(total);
 }
@@ -56,11 +65,12 @@ function recalcular() {
 Mesero: <?= $factura['mesero'] ?><br>
 Fecha: <?= $factura['fecha'] ?></p>
 
+<!-- Tabla de productos -->
 <table>
 <tr><th>Prod</th><th>Cant</th><th>PU</th><th>Sub</th></tr>
 <?php while($d = $detalles->fetch_assoc()) { 
-    $subtotal = $d['cantidad'] * $d['precio'];
-    $total += $subtotal;
+    $subtotal = $d['cantidad'] * $d['precio']; // calcular subtotal por producto
+    $total += $subtotal; // acumular subtotal general
 ?>
 <tr>
 <td><?= $d['nombre_producto'] ?></td>
@@ -72,17 +82,18 @@ Fecha: <?= $factura['fecha'] ?></p>
 </table>
 
 <?php
+// 4. Calcular impuestos y totales
 $iva = $total * 0.19;
-$consumo = $total * 0.08;
+$ipoconsumo = $total * 0.08;
 $propina = 0; // por defecto no incluida
-$totalFinal = $total + $iva + $consumo + $propina;
+$totalFinal = $total + $iva + $ipoconsumo + $propina;
 ?>
 
 <hr>
 <p>
 Subtotal: $<span id="subtotal" data-valor="<?= $total ?>"><?= number_format($total, 0, ',', '.') ?></span><br>
 IVA (19%): $<span id="iva"><?= number_format($iva, 0, ',', '.') ?></span><br>
-Consumo (8%): $<span id="consumo"><?= number_format($consumo, 0, ',', '.') ?></span><br>
+Ipoconsumo (8%): $<span id="ipoconsumo"><?= number_format($ipoconsumo, 0, ',', '.') ?></span><br>
 Propina (10%): $<span id="propina"><?= number_format($propina, 0, ',', '.') ?></span><br>
 <strong>Total: $<span id="totalFinal"><?= number_format($totalFinal, 0, ',', '.') ?></span></strong>
 </p>
@@ -93,6 +104,7 @@ Propina (10%): $<span id="propina"><?= number_format($propina, 0, ',', '.') ?></
 </label>
 
 <hr>
+<!-- Botones de acción -->
 <button onclick="window.print()">Imprimir</button>
 <a href="listarFacturas.php" class="btn btn-secondary">Volver</a>
 </body>

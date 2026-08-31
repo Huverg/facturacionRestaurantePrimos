@@ -1,20 +1,27 @@
-/* Fondo general */
+/* Fondo general con textura cálida */
 body {
-  background-color: #bed6e4; 
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  display: flex;
-  justify-content: center;   /* Centra horizontal */
-  align-items: center;       /* Centra vertical */
-  min-height: 100vh;         /* Ocupa toda la altura de la ventana */
-  text-align: center;
+  background-image: url('/imagenes/fondo.madera.jpg'); /* Imagen de fondo: textura de madera */
+  background-size: cover;        /* La imagen cubre toda la pantalla */
+  background-position: center;   /* Centra la imagen en la ventana */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Tipografía moderna y clara */
+  color: #333;                   /* Color base del texto (gris oscuro) */
+  min-height: 100vh;             /* Ocupa toda la altura de la ventana */
+  display: flex;                 /* Activa Flexbox para organizar elementos */
+  justify-content: center;       /* Centra horizontalmente el contenido */
+  align-items: center;           /* Centra verticalmente el contenido */
+  text-align: center;            /* Centra el texto dentro del body */
 }
 
 /* Encabezados */
 h1, h2, h3 {
-  color: #343a40; /* gris oscuro */
-  font-weight: bold;
-  margin-bottom: 20px;
+  color: #FFD700; /* dorado brillante para destacar */
+  font-weight: bold; /* mantiene la fuerza del texto */
+  margin-bottom: 20px; /* separación inferior */
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.8); /* sombra oscura para contraste */
+  padding: 10px; /* espacio interno para que no quede pegado */
+  border-radius: 8px; /* bordes redondeados para suavizar */
 }
+
 
 /* Navbar */
 .navbar {
@@ -67,4 +74,32 @@ footer {
   text-align: center;
   padding: 15px;
   margin-top: 40px;
+}
+/* Enlaces del menú */
+ul li a {
+  display: block;                          /* Cada enlace ocupa toda la línea */
+  color: #f22626;                          /* Naranja cálido */
+  font-weight: bold;                       /* Texto fuerte */
+  font-size: 1.2rem;                       /* Tamaño más grande */
+  text-decoration: none;                   /* Quita el subrayado */
+  margin: 10px 0;                          /* Espacio entre enlaces */
+  padding: 10px;                           /* Espacio interno */
+
+  border-radius: 8px;                      /* Bordes redondeados */
+  transition: all 0.3s ease;               /* Animación suave */
+}
+
+ul li a:hover {
+  color: #FFD700;                          /* Dorado al pasar el mouse */
+  background-color: rgba(0,0,0,0.7);       /* Fondo más oscuro en hover */
+  transform: scale(1.05);                  /* Efecto de agrandar */
+}
+/* Subtítulo del menú */
+p {
+  font-size: 1.3rem;                        /* Más grande que el texto normal */
+  font-weight: bold;                        /* Negrita para destacar */
+  color: #FFFFFF;                           /* Blanco para contraste */
+  padding: 8px 12px;                        /* Espaciado interno */
+  border-radius: 6px;                       /* Bordes suaves */
+  margin-bottom: 20px;                      /* Separación con los enlaces */
 }

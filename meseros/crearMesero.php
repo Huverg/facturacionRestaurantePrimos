@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Crear Mesero</title>
+ <?php   include("../includes/header.php");?>
 </head>
 <body>
     <h2>Agregar Mesero</h2>
@@ -14,5 +15,7 @@
     </form>
     <br>
     <a href="listarMeseros.php">Volver a la lista</a>
+
 </body>
 </html>
+<?php include("../includes/footer.php"); ?>

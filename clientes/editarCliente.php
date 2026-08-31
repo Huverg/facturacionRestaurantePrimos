@@ -7,6 +7,7 @@ $id = $_GET['idcliente'];
 $result = $conexion->query("SELECT * FROM cliente WHERE idcliente=$id");
 $cliente = $result->fetch_assoc();
 ?>
+
 <!DOCTYPE html>
 <html lang="es">
 <head>

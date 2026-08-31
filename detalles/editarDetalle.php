@@ -12,6 +12,7 @@ $detalle = $resultado->fetch_assoc();
 // Obtener productos para el select
 $productos = $conexion->query("SELECT id_producto, nombre_producto FROM productos");
 ?>
+ <?php   include("../includes/header.php");?>
 
 <!DOCTYPE html>
 <html lang="es">
@@ -54,3 +55,4 @@ $productos = $conexion->query("SELECT id_producto, nombre_producto FROM producto
 </div>
 </body>
 </html>
+<?php include("../includes/footer.php"); ?>
