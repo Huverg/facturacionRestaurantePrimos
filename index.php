@@ -1,7 +1,7 @@
 <?php
 // index.php - Menú principal del sistema Restaurante Primos
 
-//  redirige al usuario a los módulos correspondientes (Clientes, Productos, etc.)
+// Este archivo funciona como página de inicio: desde aquí se entra a cada módulo.
 ?>
 
 <!DOCTYPE html>
@@ -21,9 +21,8 @@
         <h1>Sistema Restaurante Primos</h1>
         <p> Selecciona una opción del menú:</p>
 
-        <!-- Menú principal -->
+        <!-- Cada enlace abre el listado principal del módulo correspondiente. -->
         <ul class="list-unstyled">
-            <!-- Cada enlace lleva al módulo correspondiente -->
             <li><a href="facturas/listarFacturas.php">Facturación</a></li>
             <li><a href="clientes/listarClientes.php">Clientes</a></li>
             <li><a href="productos/listarProductos.php">Productos</a></li>

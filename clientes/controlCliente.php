@@ -2,11 +2,11 @@
 // Incluimos la conexión a la base de datos
 include("../conexion.php");
 
-// Verificamos que el formulario haya enviado datos por POST
+// Este controlador recibe los formularios y ejecuta la operación indicada por "accion".
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $accion = $_POST['accion']; // Recibimos la acción (crear, eliminar, editar)
 
-    // Crear nuevo cliente
+    // Crear: toma el nombre y correo enviados por el formulario y agrega una fila.
     if ($accion == "crear") {
         $nombre = $_POST['nombre'];
         $correo = $_POST['correo'];
@@ -17,7 +17,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         header("Location: listarClientes.php");
     }
 
-    // Eliminar cliente
+    // Eliminar: usa el ID oculto enviado desde la lista para identificar al cliente.
     if ($accion == "eliminar") {
         $id = $_POST['idcliente'];
         $sql = "DELETE FROM cliente WHERE idcliente=$id";
@@ -25,7 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         header("Location: listarClientes.php");
     }
 
-    // Editar cliente
+    // Editar: reemplaza los datos del cliente cuyo ID conserva el formulario.
     if ($accion == "editar") {
         $id = $_POST['idcliente'];
         $nombre = $_POST['nombre'];

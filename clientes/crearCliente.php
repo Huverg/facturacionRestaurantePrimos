@@ -6,7 +6,7 @@
 </head>
 <body>
     <h2>Registrar Cliente</h2>
-    <!-- Formulario que envía datos a controlCliente.php -->
+    <!-- Envía nombre, correo y la acción crear al controlador del módulo. -->
     <form action="controlCliente.php" method="POST">
         <!-- Campo de texto para el nombre -->
         <label>Nombre:</label>

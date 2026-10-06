@@ -1,10 +1,13 @@
 <?php
+// Recibe los formularios del módulo y comparte la conexión con la base de datos.
 include("../conexion.php");
 
+// Solo procesa cambios enviados desde un formulario por POST.
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    // El botón presionado indica qué operación debe ejecutar el controlador.
     $accion = $_POST['accion'];
 
-    // Crear mesero
+    // Crear: agrega un nuevo nombre a la tabla de meseros.
     if ($accion == "crear") {
         $nombre = $_POST['nombre'];
         $sql = "INSERT INTO mesero (nombre) VALUES ('$nombre')";
@@ -12,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         header("Location: listarMeseros.php");
     }
 
-    // Eliminar mesero
+    // Eliminar: usa el ID oculto que envía el listado para elegir la fila.
     if ($accion == "eliminar") {
         $id = $_POST['idmesero'];
         $sql = "DELETE FROM mesero WHERE idmesero=$id";
@@ -20,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         header("Location: listarMeseros.php");
     }
 
-    // Editar mesero
+    // Editar: actualiza el nombre del mesero cuyo ID conserva el formulario.
     if ($accion == "editar") {
         $id = $_POST['idmesero'];
         $nombre = $_POST['nombre'];

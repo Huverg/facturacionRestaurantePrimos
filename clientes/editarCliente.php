@@ -1,9 +1,9 @@
 <?php
 // Incluimos la conexión
 include("../conexion.php");
-// Recibimos el ID del cliente desde GET
+// El ID llega desde la lista y se usa para cargar el cliente que se editará.
 $id = $_GET['idcliente'];
-// Consultamos el cliente específico
+// Busca una sola fila para precargar sus valores en el formulario.
 $result = $conexion->query("SELECT * FROM cliente WHERE idcliente=$id");
 $cliente = $result->fetch_assoc();
 ?>
@@ -16,7 +16,7 @@ $cliente = $result->fetch_assoc();
 </head>
 <body>
     <h2>Editar Cliente</h2>
-    <!-- Formulario que envía la acción "editar" -->
+    <!-- Envía los nuevos datos y el ID oculto para que el controlador actualice la fila correcta. -->
     <form action="controlCliente.php" method="POST">
         <!-- Campo oculto con el ID del cliente -->
         <input type="hidden" name="idcliente" value="<?= $cliente['idcliente'] ?>">

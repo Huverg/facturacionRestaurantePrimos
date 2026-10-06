@@ -1,6 +1,7 @@
 <?php
 use PHPUnit\Framework\TestCase;
 
+// Pruebas unitarias de reglas sencillas relacionadas con facturas y clientes.
 class FacturaTest extends TestCase
 {
     // Comprueba que el total incluya el IVA del 19 %.

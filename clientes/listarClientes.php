@@ -1,7 +1,7 @@
 <?php
 // Incluimos la conexión
 include("../conexion.php");
-// Consultamos todos los clientes
+// Obtiene los registros que se mostrarán en la tabla.
 $result = $conexion->query("SELECT * FROM cliente");
 
 // Incluimos el header
@@ -21,6 +21,7 @@ include("../includes/header.php");
     </thead>
     <tbody>
         <?php while($row = $result->fetch_assoc()) { ?>
+            <!-- Cada fila muestra un cliente y ofrece acciones sobre su ID. -->
             <tr>
                 <td><?= $row['idcliente'] ?></td>
                 <td><?= $row['nombre'] ?></td>
@@ -33,6 +34,7 @@ include("../includes/header.php");
                     </form>
                     
                     <!-- Formulario para editar -->
+                    <!-- GET abre el formulario de edición con el cliente seleccionado. -->
                     <form action="editarCliente.php" method="GET" style="display:inline;">
                         <input type="hidden" name="idcliente" value="<?= $row['idcliente'] ?>">
                         <button type="submit" class="btn btn-primary btn-sm">Editar</button>
