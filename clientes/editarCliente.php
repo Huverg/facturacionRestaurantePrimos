@@ -7,7 +7,7 @@ $id = $_GET['idcliente'];
 $result = $conexion->query("SELECT * FROM cliente WHERE idcliente=$id");
 $cliente = $result->fetch_assoc();
 ?>
-
+<?php include("../includes/header.php"); ?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -37,3 +37,4 @@ $cliente = $result->fetch_assoc();
     <a href="listarClientes.php">Volver a la lista</a>
 </body>
 </html>
+<?php include("../includes/footer.php"); ?>

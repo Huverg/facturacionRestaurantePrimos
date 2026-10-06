@@ -8,7 +8,7 @@
 <body>
     <h2>Agregar Producto</h2>
 
-    <!-- Formulario para crear producto -->
+    <!-- Envía nombre y precio al controlador, que inserta el producto en el catálogo. -->
     <form action="controlProducto.php" method="POST">
         <label>Nombre:</label>
         <input type="text" name="nombre_producto" required><br><br>

@@ -103,3 +103,9 @@ p {
   border-radius: 6px;                       /* Bordes suaves */
   margin-bottom: 20px;                      /* Separación con los enlaces */
 }
+.acciones {
+  text-align: center;
+}
+.acciones a {
+  margin: 0 5px;
+}

@@ -3,29 +3,35 @@ error_reporting(E_ALL);
 ini_set('display_errors', 1);
 include("../conexion.php"); // Conexión a la BD
 
-// 1. Validar ID de factura recibido por GET
-$idfactura = $_GET['idfactura'] ?? null;
-if (!$idfactura) {
+// El ID llega desde el enlace Editar del listado y determina qué factura cargar.
+$idfactura = filter_input(INPUT_GET, 'idfactura', FILTER_VALIDATE_INT);
+if (!$idfactura || $idfactura <= 0) {
     die("❌ ID de factura no proporcionado");
 }
 
-// 2. Traer cabecera de factura
-$sqlFactura = "SELECT * FROM factura WHERE idfactura=$idfactura";
-$factura = $conexion->query($sqlFactura)->fetch_assoc();
+// Carga los datos principales de la factura; si no existe, no hay nada que editar.
+$consultaFactura = $conexion->prepare("SELECT * FROM factura WHERE idfactura = ?");
+$consultaFactura->bind_param('i', $idfactura);
+$consultaFactura->execute();
+$factura = $consultaFactura->get_result()->fetch_assoc();
+$consultaFactura->close();
 if (!$factura) {
     die("❌ Factura no encontrada");
 }
 
-// 3. Traer clientes, meseros y productos
+// Prepara las opciones disponibles para modificar cliente, mesero o productos.
 $clientes  = $conexion->query("SELECT * FROM cliente");
 $meseros   = $conexion->query("SELECT * FROM mesero");
 $productos = $conexion->query("SELECT * FROM productos");
 
-// 4. Traer detalles actuales de la factura
-$detalles = $conexion->query("SELECT d.*, p.nombre_producto, p.precio AS precio_base
-                              FROM detallepedido d 
-                              INNER JOIN productos p ON d.idproducto=p.id_producto 
-                              WHERE d.idfactura=$idfactura");
+// Recupera cada línea existente para mostrarla seleccionada en el formulario.
+$consultaDetalles = $conexion->prepare("SELECT d.*, p.nombre_producto, p.precio AS precio_base
+                                        FROM detallepedido d
+                                        INNER JOIN productos p ON d.idproducto = p.id_producto
+                                        WHERE d.idfactura = ?");
+$consultaDetalles->bind_param('i', $idfactura);
+$consultaDetalles->execute();
+$detalles = $consultaDetalles->get_result();
 ?>
 
 <?php include("../includes/header.php"); ?>
@@ -76,7 +82,7 @@ $detalles = $conexion->query("SELECT d.*, p.nombre_producto, p.precio AS precio_
             <!-- Botón para agregar nuevas filas dinámicamente -->
             <button type="button" class="btn btn-info mb-3" onclick="agregarDetalle()">Agregar producto/bebida</button>
 
-            <!-- Mostrar detalles ya existentes -->
+            <!-- Muestra las líneas actuales; al guardar, el controlador reemplaza el conjunto completo. -->
             <?php while ($d = $detalles->fetch_assoc()) { ?>
                 <div class="row mb-2">
                     <!-- Select de productos con precio en data-precio -->
@@ -143,7 +149,7 @@ function agregarDetalle() {
     contenedor.appendChild(fila);
 }
 
-// Script para actualizar precio automáticamente al seleccionar producto
+// Al cambiar producto, muestra su precio de catálogo en la fila correspondiente.
 document.addEventListener("change", function(e) {
     if (e.target && e.target.classList.contains("producto")) {
         let precio = e.target.options[e.target.selectedIndex].getAttribute("data-precio");

@@ -1,8 +1,7 @@
 <?php
 // index.php - Menú principal del sistema Restaurante Primos
-// Este archivo NO hace consultas a la base de datos.
-// Su único propósito es mostrar las opciones principales del sistema
-// y redirigir al usuario a los módulos correspondientes (Clientes, Productos, etc.)
+
+//  redirige al usuario a los módulos correspondientes (Clientes, Productos, etc.)
 ?>
 
 <!DOCTYPE html>
@@ -28,6 +27,7 @@
             <li><a href="facturas/listarFacturas.php">Facturación</a></li>
             <li><a href="clientes/listarClientes.php">Clientes</a></li>
             <li><a href="productos/listarProductos.php">Productos</a></li>
+            <li><a href="inventario/listarInventario.php">Inventario</a></li>
             <li><a href="detalles/listarDetalles.php">Detalle Productos</a></li>
             <li><a href="meseros/listarMeseros.php">Meseros</a></li>
         </ul>

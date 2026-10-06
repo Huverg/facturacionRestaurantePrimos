@@ -1,6 +1,7 @@
 <?php
 include("../conexion.php");
 
+// Une cada factura con los nombres de cliente y mesero para mostrar una lista legible.
 $sql = "SELECT f.idfactura, f.fecha, c.nombre AS cliente, m.nombre AS mesero
         FROM factura f
         INNER JOIN cliente c ON f.idcliente = c.idcliente
@@ -11,6 +12,7 @@ include("../includes/header.php");
 ?>
 
 <h2 class="mb-4">Facturas</h2>
+<!-- Abre el formulario para registrar una factura nueva. -->
 <a href="crearFactura.php" class="btn btn-success mb-3">Nueva factura</a>
 
 <table class="table table-striped table-hover">
@@ -31,7 +33,7 @@ include("../includes/header.php");
                 <td><?= $row['cliente'] ?></td>
                 <td><?= $row['mesero'] ?></td>
                 <td>
-                    <!-- Botón Editar -->
+                    <!-- Cada acción utiliza el ID para abrir, borrar o imprimir esta factura. -->
                     <a href="editarFactura.php?idfactura=<?= $row['idfactura'] ?>" class="btn btn-warning btn-sm">Editar</a>
 
                     <!-- Botón Eliminar -->

@@ -4,7 +4,7 @@
 
 include("../conexion.php");
 
-// Obtener facturas y productos para los select
+// Carga las facturas destino y el catálogo de productos disponibles.
 $facturas = $conexion->query("SELECT idfactura FROM factura");
 $productos = $conexion->query("SELECT id_producto, nombre_producto, precio FROM productos");
 ?>
@@ -19,6 +19,7 @@ $productos = $conexion->query("SELECT id_producto, nombre_producto, precio FROM 
 <body>
 <div class="container mt-4">
     <h1>Crear Detalle</h1>
+    <!-- Envía el producto y su cantidad al controlador, que también descuenta el inventario. -->
     <form action="controlDetalle.php" method="POST">
         <div class="mb-3">
             <label for="idfactura" class="form-label">Factura</label>
@@ -50,12 +51,14 @@ $productos = $conexion->query("SELECT id_producto, nombre_producto, precio FROM 
 
          <div class="mb-3">
         <label for="precio" class="form-label">Precio</label>
+            <!-- Solo muestra el precio; el servidor vuelve a consultarlo antes de guardarlo. -->
         <input type="number" step="0.01" id="precio" name="precio" class="form-control" readonly>
     </div>
         <button type="submit" class="btn btn-success">Guardar</button>
     </form>
 </div>
 <script>
+// Muestra en el formulario el precio asociado a la opción de producto seleccionada.
 document.getElementById('producto').addEventListener('change', function() {
     var precio = this.options[this.selectedIndex].getAttribute('data-precio');
     document.getElementById('precio').value = precio;

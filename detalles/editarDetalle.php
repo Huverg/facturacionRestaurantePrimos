@@ -1,15 +1,26 @@
 <?php
 // editarDetalle.php - Formulario para editar un detalle existente
-// Recibe el iddetalle por GET y carga los datos actuales
+// Recibe el ID del enlace Editar y carga la línea seleccionada.
 
 include("../conexion.php");
 
-$id = $_GET['id'];
-$sql = "SELECT * FROM detallepedido WHERE iddetalle = $id";
-$resultado = $conexion->query($sql);
-$detalle = $resultado->fetch_assoc();
+$id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+if (!$id || $id <= 0) {
+    exit('Detalle no válido.');
+}
 
-// Obtener productos para el select
+$consulta = $conexion->prepare("SELECT * FROM detallepedido WHERE iddetalle = ?");
+$consulta->bind_param('i', $id);
+$consulta->execute();
+$resultado = $consulta->get_result();
+$detalle = $resultado->fetch_assoc();
+$consulta->close();
+
+if (!$detalle) {
+    exit('Detalle no encontrado.');
+}
+
+// Prepara el catálogo para poder cambiar el producto asociado al detalle.
 $productos = $conexion->query("SELECT id_producto, nombre_producto FROM productos");
 ?>
  <?php   include("../includes/header.php");?>
@@ -24,9 +35,11 @@ $productos = $conexion->query("SELECT id_producto, nombre_producto FROM producto
 <body>
 <div class="container mt-4">
     <h1>Editar Detalle</h1>
+    <!-- El ID oculto hace que el controlador actualice esta línea en vez de crear otra. -->
     <form action="controlDetalle.php" method="POST">
         <!-- Campo oculto para identificar el detalle -->
         <input type="hidden" name="iddetalle" value="<?php echo $detalle['iddetalle']; ?>">
+        <input type="hidden" name="idfactura" value="<?php echo $detalle['idfactura']; ?>">
 
         <div class="mb-3">
             <label for="idproducto" class="form-label">Producto</label>
@@ -46,8 +59,8 @@ $productos = $conexion->query("SELECT id_producto, nombre_producto FROM producto
         </div>
 
         <div class="mb-3">
-            <label for="precio" class="form-label">Precio</label>
-            <input type="number" step="0.01" name="precio" class="form-control" value="<?php echo $detalle['precio']; ?>" required>
+            <label for="precio" class="form-label">Precio unitario</label>
+            <input type="number" step="0.01" name="precio" class="form-control" value="<?php echo $detalle['precio']; ?>" readonly>
         </div>
 
         <button type="submit" class="btn btn-primary">Actualizar</button>

@@ -2,11 +2,11 @@
 include("../conexion.php");       // Conexión a la BD
 include("../includes/header.php"); // Encabezado común
 
-// Traer clientes y meseros desde la BD
+// Carga las opciones que el usuario puede asociar a la nueva factura.
 $clientes = $conexion->query("SELECT idcliente, nombre FROM cliente");
 $meseros  = $conexion->query("SELECT idmesero, nombre FROM mesero");
 
-// Traer productos
+// El precio viaja al navegador para mostrar subtotales; el servidor lo vuelve a consultar al guardar.
 $productos = $conexion->query("SELECT id_producto, nombre_producto, precio FROM productos");
 ?>
 
@@ -27,6 +27,10 @@ $productos = $conexion->query("SELECT id_producto, nombre_producto, precio FROM 
                 <?php } ?>
             </datalist>
         </div>
+        <div class="col-md-6">
+              <label class="form-label">Correo del Cliente:</label>
+              <input type="email" name="cliente_correo" class="form-control">
+         </div>
 
         <!-- Mesero -->
         <div class="col-md-6">
@@ -48,7 +52,7 @@ $productos = $conexion->query("SELECT id_producto, nombre_producto, precio FROM 
         </div>
     </div>
 
-    <!-- Productos dinámicos -->
+    <!-- JavaScript agrega una fila por producto; los nombres producto[] y cantidad[] llegan al controlador. -->
     <h5>Productos</h5>
     <table class="table table-bordered" id="tablaProductos">
         <thead class="table-dark">
@@ -66,7 +70,7 @@ $productos = $conexion->query("SELECT id_producto, nombre_producto, precio FROM 
     </table>
     <button type="button" class="btn btn-info mb-3" onclick="agregarProducto()">Agregar Producto</button>
 
-    <!-- Totales calculados en el momento -->
+    <!-- Totales de vista previa: el controlador no confía en estos campos enviados por el navegador. -->
     <div class="mt-4">
         <label>IVA (19%):</label>
         <input type="text" id="iva" class="form-control" readonly>
@@ -110,7 +114,7 @@ function agregarProducto() {
     document.querySelector("#tablaProductos tbody").insertAdjacentHTML("beforeend", fila);
 }
 
-// Asignar precio automáticamente al seleccionar producto
+// Copia el precio del catálogo a la fila seleccionada para actualizar la vista previa.
 function setPrecio(select) {
     let precio = select.options[select.selectedIndex].getAttribute("data-precio");
     let fila = select.closest("tr");
@@ -118,7 +122,7 @@ function setPrecio(select) {
     calcularTotales();
 }
 
-// Calcular totales
+// Calcula subtotal, impuestos y propina únicamente para mostrarlos antes de guardar.
 function calcularTotales() {
     let total = 0;
     let filas = document.querySelectorAll("#tablaProductos tbody tr");

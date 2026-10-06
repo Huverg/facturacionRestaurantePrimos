@@ -10,6 +10,5 @@
 </head>
 <body>
 
-<
 <!-- Contenedor principal -->
 <div class="container">
