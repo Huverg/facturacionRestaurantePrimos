@@ -1,6 +1,7 @@
 <?php
 use PHPUnit\Framework\TestCase;
 
+// PHPUnit se instala como dependencia de desarrollo con Composer y ejecuta estas pruebas desde vendor/bin/phpunit.
 // Pruebas unitarias de reglas sencillas relacionadas con facturas y clientes.
 class FacturaTest extends TestCase
 {

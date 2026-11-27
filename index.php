@@ -10,7 +10,7 @@
 
     <meta charset="UTF-8">
     <title>Sistema Restaurante Primos</title>
-    <!-- Enlace a Bootstrap para estilos  -->
+    <!-- Bootstrap local aporta los estilos visuales del menú. -->
     <link rel="stylesheet" href="css/bootstrap-5.1.3-dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="css/bootstrap-5.1.3-dist/style.css">
    
@@ -31,8 +31,7 @@
             <li><a href="meseros/listarMeseros.php">Meseros</a></li>
         </ul>
     </div>
-
-
+    <!-- Carga el JavaScript de Bootstrap para componentes interactivos. -->
     <script src="css/bootstrap-5.1.3-dist/js/bootstrap.bundle.min.js"></script>
 
 </body>

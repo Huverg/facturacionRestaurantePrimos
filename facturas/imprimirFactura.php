@@ -52,7 +52,7 @@ td, th { padding: 2px; text-align: left; }
 hr { border: 1px dashed #000; margin: 8px 0; }
 </style>
 <script>
-// La propina se puede activar en pantalla sin cambiar lo guardado en la factura.
+// Recalcula los importes visibles en el comprobante; estos valores no modifican la factura en la base de datos.
 function recalcular() {
     let subtotal = parseFloat(document.getElementById("subtotal").dataset.valor);
     let iva = subtotal * 0.19;

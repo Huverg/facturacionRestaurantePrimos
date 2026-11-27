@@ -1,0 +1,80 @@
+/* Estilos de la página para crear facturas. */
+.invoice-page {
+    /* Centra el contenido y evita que el formulario se extienda demasiado en pantallas grandes. */
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+/* Mantiene los titulos legibles dentro de esta vista aunque existan estilos globales. */
+.invoice-page h2,
+.invoice-page h5 {
+    color: #212529;
+    text-shadow: none;
+    padding: 0;
+}
+
+/* Tarjeta que agrupa los campos, los productos y las acciones del formulario. */
+.invoice-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
+    padding: 1.5rem;
+}
+
+/* Reduce el espacio entre las etiquetas y sus controles para compactar el formulario. */
+.invoice-card .form-label {
+    margin-bottom: .35rem;
+}
+
+/* Alinea verticalmente los nombres, cantidades y precios de cada fila de productos. */
+.invoice-card .table th,
+.invoice-card .table td {
+    vertical-align: middle;
+}
+
+/* Distingue visualmente el resumen de impuestos y total de las lineas de productos. */
+.invoice-totals {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+/* Coloca las acciones a ambos extremos en pantallas con espacio suficiente. */
+.invoice-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: .75rem;
+    margin-top: 1rem;
+}
+
+/* Muestra el stock o el motivo de validacion debajo del selector de producto. */
+.invoice-stock {
+    display: block;
+    color: #6c757d;
+    font-size: .85rem;
+    margin-top: .25rem;
+}
+
+/* Resalta los controles que JavaScript marca como invalidos. */
+.invoice-form .is-invalid,
+.invoice-form .is-invalid:focus {
+    border-color: #dc3545;
+    box-shadow: 0 0 0 .2rem rgba(220, 53, 69, .15);
+}
+
+/* Ajustes para teléfonos: menos espacio interno y botones fáciles de pulsar. */
+@media (max-width: 575.98px) {
+    .invoice-card {
+        padding: 1rem;
+    }
+
+    .invoice-actions {
+        flex-direction: column-reverse;
+    }
+
+    .invoice-actions .btn {
+        width: 100%;
+    }
+}

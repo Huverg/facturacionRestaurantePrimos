@@ -39,6 +39,7 @@ function insertarDetalles(mysqli $conexion, int $idfactura, array $productos, ar
         'INSERT INTO detallepedido (idfactura, idproducto, cantidad, precio) VALUES (?, ?, ?, ?)'
     );
     $detallesInsertados = 0;
+    $productosEnFactura = [];
 
     foreach ($productos as $indice => $producto) {
         $idproducto = filter_var($producto, FILTER_VALIDATE_INT);
@@ -47,6 +48,10 @@ function insertarDetalles(mysqli $conexion, int $idfactura, array $productos, ar
         if ($idproducto === false || $idproducto <= 0 || $cantidad === false || $cantidad <= 0) {
             throw new InvalidArgumentException('Cada producto debe tener una cantidad válida.');
         }
+        if (isset($productosEnFactura[$idproducto])) {
+            throw new InvalidArgumentException('No repita productos dentro de una misma factura.');
+        }
+        $productosEnFactura[$idproducto] = true;
 
         $buscarPrecio->bind_param('i', $idproducto);
         $buscarPrecio->execute();

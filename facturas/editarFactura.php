@@ -76,7 +76,7 @@ $detalles = $consultaDetalles->get_result();
                    value="<?php echo $factura['fecha']; ?>" required>
         </div>
 
-        <!-- Detalles -->
+        <!-- Al guardar, el controlador reemplaza todas las líneas y ajusta el inventario dentro de una transacción. -->
         <h4>Detalles</h4>
         <div id="detalles">
             <!-- Botón para agregar nuevas filas dinámicamente -->
@@ -120,7 +120,7 @@ $detalles = $consultaDetalles->get_result();
 </div>
 
 <script>
-// Función para agregar nuevas filas de detalle dinámicamente
+// Agrega una nueva línea al formulario; al guardar, el controlador vuelve a validar producto y precio.
 function agregarDetalle() {
     let contenedor = document.getElementById("detalles");
 
@@ -149,7 +149,7 @@ function agregarDetalle() {
     contenedor.appendChild(fila);
 }
 
-// Al cambiar producto, muestra su precio de catálogo en la fila correspondiente.
+// Actualiza solo la vista previa; el servidor consulta de nuevo el precio vigente al persistir la factura.
 document.addEventListener("change", function(e) {
     if (e.target && e.target.classList.contains("producto")) {
         let precio = e.target.options[e.target.selectedIndex].getAttribute("data-precio");

@@ -3,6 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <title>Crear Cliente</title>
+    <?php
+    // Incluye la cabecera común de la aplicación.
+    include("../includes/header.php");
+    ?>
 </head>
 <body>
     <h2>Registrar Cliente</h2>
@@ -24,3 +28,5 @@
     <a href="listarClientes.php">Volver a la lista</a>
 </body>
 </html>
+<!-- Incluye el pie común de la aplicación. -->
+<?php include("../includes/footer.php"); ?>

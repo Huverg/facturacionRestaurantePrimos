@@ -5,7 +5,7 @@
     © 2026 Restaurante Primos - Sistema de Gestión
 </footer>
 
-<!-- Carga los componentes interactivos de Bootstrap al terminar el contenido. -->
+<!-- Carga el JavaScript local de Bootstrap usado por los componentes interactivos de los módulos. -->
 <script src="../css/bootstrap-5.1.3-dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

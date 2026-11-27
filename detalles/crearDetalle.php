@@ -58,7 +58,7 @@ $productos = $conexion->query("SELECT id_producto, nombre_producto, precio FROM 
     </form>
 </div>
 <script>
-// Muestra en el formulario el precio asociado a la opción de producto seleccionada.
+// Actualiza el precio visible al cambiar producto; controlDetalle.php vuelve a consultar el precio al guardar.
 document.getElementById('producto').addEventListener('change', function() {
     var precio = this.options[this.selectedIndex].getAttribute('data-precio');
     document.getElementById('precio').value = precio;
