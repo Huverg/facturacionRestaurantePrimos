@@ -36,7 +36,7 @@
 
 /* Distingue visualmente el resumen de impuestos y total de las lineas de productos. */
 .invoice-totals {
-    background: #f8f9fa;
+    background: #e4f2ff;
     border-radius: 8px;
     padding: 1rem;
 }
@@ -52,7 +52,7 @@
 /* Muestra el stock o el motivo de validacion debajo del selector de producto. */
 .invoice-stock {
     display: block;
-    color: #6c757d;
+    color: #7a848e;
     font-size: .85rem;
     margin-top: .25rem;
 }

@@ -1,5 +1,5 @@
 <?php
-// Incluimos la conexión a la base de datos
+// Incluimos la conexión a la base de datos.
 include("../conexion.php");
 
 // Este controlador recibe los formularios y ejecuta la operación indicada por "accion".

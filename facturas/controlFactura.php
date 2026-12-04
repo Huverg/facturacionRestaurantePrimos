@@ -3,7 +3,7 @@ include("../conexion.php");
 // Funciones compartidas para descontar y devolver existencias.
 include("../includes/inventario.php");
 
-// Lee un entero positivo enviado por el formulario; se usa para IDs obligatorios.
+// Lee un numero entero positivo enviado por el formulario; se usa para IDS obligatorios.
 function enteroPost(string $campo): int
 {
     $valor = filter_input(INPUT_POST, $campo, FILTER_VALIDATE_INT);
@@ -101,7 +101,7 @@ try {
 
         $conexion->begin_transaction();
         $transaccionIniciada = true;
-        // Si ya existe un cliente con ese nombre se reutiliza; si no, se crea uno.
+        // Si ya existe un cliente con ese nombre se reutiliza; si no, se crea uno nuevo.
         $buscarCliente = $conexion->prepare('SELECT idcliente FROM cliente WHERE nombre = ? LIMIT 1');
         $buscarCliente->bind_param('s', $nombre);
         $buscarCliente->execute();

@@ -104,7 +104,7 @@ $detalles = $consultaDetalles->get_result();
                         <input type="number" name="cantidad[]" class="form-control" 
                                value="<?php echo $d['cantidad']; ?>" required>
                     </div>
-                    <!-- Precio unitario (se llena automáticamente) -->
+                    <!-- Precio unitario (se llena automáticamente ) -->
                     <div class="col-md-3">
                         <input type="number" step="0.01" name="precio_unitario[]" class="form-control" 
                                value="<?php echo $d['precio']; ?>" required>

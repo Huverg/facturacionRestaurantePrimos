@@ -75,7 +75,7 @@ $productos = $conexion->query(
                     </tr>
                 </thead>
                 <tbody>
-                    <!-- Las filas se agregan en la vista, sin cambiar de página. -->
+                    <!-- Las filas se agregan en la vista, sin cambiar . -->
                 </tbody>
             </table>
         </div>
